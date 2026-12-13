@@ -545,22 +545,12 @@ footer p {
 }
 @media (prefers-reduced-motion: reduce) {
     nav.menu-open .links,
-    .links {
-        transition: none;
-    }
+    .links,
     .bars::before,
-    .bars::after {
-        transition: none;
-    }
-    .gallery .img-container .img-overlay {
-        transition: none;
-    }
-    .lightbox > img {
-        transition: none;
-    }
-    .gallery-overlay.active {
-        transition: none;
-    }
+    .bars::after,
+    .gallery .img-container .img-overlay,
+    .lightbox > img,
+    .gallery-overlay.active,
     .overlay {
         transition: none;
     }
