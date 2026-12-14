@@ -176,7 +176,7 @@ window.addEventListener('keydown', (e) => {
     else if (e.key === 'ArrowRight' && lightboxImg.classList.contains('active')) {
         if(currentImg === filteredImgs.length - 1) {
             /*
-                if current image is the first one then it adds a bounce back and returns to stop the image going out of bounds,
+                if current image is the last one then it adds a bounce back and returns to stop the image going out of bounds,
                 it also checks if the key is being held so that it does not repeat
             */
             if(!e.repeat) {
@@ -240,7 +240,7 @@ lightboxImg.addEventListener('touchend', (e) => {
     // checks if the swipe moved at least 100px to the left
     if(screenTapEnd - screenTapStartX <= -100) {
         if(currentImg === filteredImgs.length - 1) {
-            // if current image is the last one then it adds a bounce back and returns to stop the image going out of bounds
+            // if current image is the last one, it then adds a bounce back and returns to stop the image going out of bounds
             imgBounce(-15);
             return;
         };
@@ -253,7 +253,7 @@ lightboxImg.addEventListener('touchend', (e) => {
 
     // checks if the swipe moved at least 100px to the right
     if(screenTapEnd - screenTapStartX >= 100) {
-        // if current image is the first one then it adds a bounce back and returns to stop the image going out of bounds
+        // if current image is the first one, it then adds a bounce back and returns to stop the image going out of bounds
         if(currentImg === 0) {
             imgBounce(15);
             return;
