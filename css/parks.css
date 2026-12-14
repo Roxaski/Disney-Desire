@@ -161,7 +161,6 @@ article img {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    touch-action: none;
     pointer-events: none;
     z-index: 7;
 }
@@ -179,12 +178,6 @@ article img {
 .lightbox > img.active {
     display: block;
 }
-.lightbox > img.zoom {
-    transform: scale(1.5);
-}
-.lightbox > img.drag {
-    transition: none;
-}
 .article-overlay {
     opacity: 0;
     position: fixed;
@@ -192,7 +185,6 @@ article img {
     inset: 0;
     width: 100%;
     height: 100%;
-    touch-action: none;
     background: var(--clr-blk);
     z-index: 5;
 }
@@ -232,11 +224,6 @@ footer .copyright {
 }
 footer p {
     margin-top: .25rem;
-}
-@media (hover: hover) {
-    .lightbox > img.zoom {
-        transform: scale(1.25);
-    }
 }
 @media screen and (max-width: 1135px) {
     .no-scroll {

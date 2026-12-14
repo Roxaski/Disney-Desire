@@ -32,6 +32,9 @@
     --clr-violet: #a204c2;
     --clr-terracotta: #a52a2a;
 }
+html {
+    scrollbar-gutter: stable;
+}
 body {
     width: 100%;
     max-width: 90rem;
@@ -41,7 +44,6 @@ body {
     background-color: var(--clr-white);
     font-family: 'Poppins', sans-serif;
     line-height: 1.5;
-    scrollbar-gutter: stable;
     cursor: default;
 }
 .hamburger_menu,
@@ -205,7 +207,6 @@ main {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    touch-action: none;
     pointer-events: none;
     z-index: 7;
 }
@@ -226,12 +227,6 @@ main {
 }
 .lightbox > img.active {
     display: block;
-}
-.lightbox > img.zoom {
-    transform: scale(1.5);
-}
-.lightbox > img.drag {
-    transition: none;
 }
 .lightbox .btn {
     position: absolute;
@@ -266,7 +261,6 @@ main {
     inset: 0;
     width: 100%;
     height: 100%;
-    touch-action: none;
     background: var(--clr-blk);
     z-index: 5;
 }
@@ -303,9 +297,6 @@ footer p {
 @media (hover: hover) {
     .gallery .img-container:hover .img-overlay {
         opacity: 1;
-    }
-    .lightbox > img.zoom {
-        transform: scale(1.25);
     }
 }
 @media (hover: none) {
