@@ -16,6 +16,7 @@ function imgBounce(bounceDistance) {
 
     clearTimeout(imgBounceBack);
 
+    // the bounce distance is dictated by the values passed in to the imgBounce function using the parameters
     lightboxImg.style.transform = `translateX(${bounceDistance}px)`;
 
     imgBounceBack = setTimeout(() => {
@@ -156,7 +157,10 @@ window.addEventListener('keydown', (e) => {
 
     if(e.key === 'ArrowLeft' && lightboxImg.classList.contains('active')) {
         if(currentImg === 0) {
-            // checks if the key being held does not repeat and runs the function with the desired parameter value
+            /*
+                if current image is the first one then it adds a bounce back and returns to stop the image going out of bounds,
+                it also checks if the key is being held so that it does not repeat
+            */
             if(!e.repeat) {
                 imgBounce(15);
                 return;
@@ -171,7 +175,10 @@ window.addEventListener('keydown', (e) => {
     } 
     else if (e.key === 'ArrowRight' && lightboxImg.classList.contains('active')) {
         if(currentImg === filteredImgs.length - 1) {
-            // checks if the key being held does not repeat and runs the function with the desired parameter value
+            /*
+                if current image is the first one then it adds a bounce back and returns to stop the image going out of bounds,
+                it also checks if the key is being held so that it does not repeat
+            */
             if(!e.repeat) {
                 imgBounce(-15);
                 return;
@@ -233,6 +240,7 @@ lightboxImg.addEventListener('touchend', (e) => {
     // checks if the swipe moved at least 100px to the left
     if(screenTapEnd - screenTapStartX <= -100) {
         if(currentImg === filteredImgs.length - 1) {
+            // if current image is the last one then it adds a bounce back and returns to stop the image going out of bounds
             imgBounce(-15);
             return;
         };
@@ -245,6 +253,7 @@ lightboxImg.addEventListener('touchend', (e) => {
 
     // checks if the swipe moved at least 100px to the right
     if(screenTapEnd - screenTapStartX >= 100) {
+        // if current image is the first one then it adds a bounce back and returns to stop the image going out of bounds
         if(currentImg === 0) {
             imgBounce(15);
             return;
