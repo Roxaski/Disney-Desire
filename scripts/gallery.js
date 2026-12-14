@@ -153,6 +153,7 @@ nextBtn.addEventListener('click', () => {
 window.addEventListener('keydown', (e) => {
     if(e.key === 'Escape' && lightboxImg.classList.contains('active')) {
         closeLightbox();
+        return;
     };
 
     if(e.key === 'ArrowLeft' && lightboxImg.classList.contains('active')) {
@@ -163,8 +164,8 @@ window.addEventListener('keydown', (e) => {
             */
             if(!e.repeat) {
                 imgBounce(15);
-                return;
             };
+            return;
         };
 
         currentImg--;
@@ -181,8 +182,8 @@ window.addEventListener('keydown', (e) => {
             */
             if(!e.repeat) {
                 imgBounce(-15);
-                return;
             };
+            return;
         };
 
         currentImg++;
