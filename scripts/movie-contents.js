@@ -127,12 +127,17 @@ thumbnail.src = `https://img.youtube.com/vi/${videoID}/maxresdefault.jpg`;
 
 // plays the designated youtube trailer when clicking on the play button
 button.addEventListener('click', () => {
-    trailer.innerHTML =
-    `<iframe
-        src="https://www.youtube-nocookie.com/embed/${videoID}?hd=1&rel=0&autoplay=1"
-        title="${document.title} Official Trailer"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; web-share"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen>
-    </iframe>`
-});
+    const iframe = document.createElement('iframe');
+
+    // sets the youtube video url and other parameters
+    iframe.src = `https://www.youtube-nocookie.com/embed/${videoID}?hd=1&rel=0&autoplay=1`;
+    iframe.title = `${document.title} Official Trailer`;
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; web-share';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.allowFullscreen = true;
+
+    // replaces all the values within trailer with that of the iframe
+    trailer.replaceChildren(iframe);
+
+    // the event listener is removed once it has been clicked on
+}, { once: true });
