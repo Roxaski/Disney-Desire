@@ -248,6 +248,7 @@ body {
 .movie-information .trailer {
     position: relative;
     aspect-ratio: 16 / 9;
+    background-color: #000;
 }
 .movie-information .trailer button {
     position: absolute;
@@ -268,6 +269,7 @@ body {
     padding: .75rem;
     border: none;
     object-fit: cover;
+    background-color: #000;
 }
 footer {
     width: 90%;
