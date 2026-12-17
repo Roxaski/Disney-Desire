@@ -43,6 +43,7 @@
     --theme: #212121;
 }
 body {
+    position: relative;
     width: 100%;
     max-width: 90rem;
     margin: 0 auto;
@@ -53,14 +54,15 @@ body {
     overflow: hidden;
     cursor: default;
 }
-.hamburger_menu,
-.hamburger_background img,
-.mobile_logo {
+.hamburger-menu,
+.hamburger-background img,
+.mobile-logo {
     display: none;
 }
 .links {
     position: fixed;
     top: 0;
+    left: 0;
     width: 100%;
     overflow: hidden;
     z-index: 2;
@@ -99,37 +101,21 @@ body {
     letter-spacing: 1px;
     padding: 1.6rem;
 }
-.links ul li:hover:nth-child(1) {
-    background-color: var(--clr-red);
-}
-.links ul li:hover:nth-child(2) {
-    background-color: var(--clr-blue);
-}
-.links ul li:hover:nth-child(3) {
-    background-color: var(--clr-violet);
-}
-.links ul li:hover:nth-child(5) {
-    background-color: var(--clr-green);
-}
-.links ul li:hover:nth-child(6) {
-    background-color: var(--clr-indigo);
-}
-.links ul li:hover:nth-child(7) {
-    background-color: var(--clr-orange);
-}
 .movie-information {
     display: grid;
-    grid-template-columns:  21.875rem 1fr;
+    grid-template-columns: 55vh 1fr;
+    grid-template-rows: 100%;
     grid-template-areas: 
     'poster content';
-    margin-top: 4.68rem;
+    padding-top: 4.68rem;
+    height: 100vh;
 }
 .movie-information .poster {
     grid-area: poster;
 }
 .movie-information .content {
     grid-area: content;
-    height: calc(100vh - 4.68rem);
+    height: 100%;
     overflow-y: auto;
 }
 .movie-information .poster img {
@@ -226,7 +212,7 @@ body {
 .movie-information .reviews-container {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    padding: 1.5rem 1rem;
+    padding: 1.5rem 0 1.5rem .75rem;
 }
 .movie-information .reviews-container .reviews {
     display: flex;
@@ -235,11 +221,14 @@ body {
 .movie-information .reviews-container .reviews h3 {
     text-transform: capitalize;
     font-weight: 300;
-    margin-top: .15rem;
+    margin-top: .2rem;
 }
 .movie-information .reviews-container .reviews .star-wrapper {
     display: flex;
     flex-direction: row;
+}
+.movie-information .reviews-container .user.reviews {
+    margin-left: 1rem;
 }
 .movie-information .reviews-container .user.reviews .star-wrapper {
     cursor: pointer;
@@ -309,15 +298,65 @@ footer h3::before {
 footer p {
     margin-top: .25rem;
 }
-@media screen and (max-width: 1250px) {
+@media (hover: hover) {
+    .links ul li:hover:nth-child(1) {
+        background-color: var(--clr-red);
+    }
+    .links ul li:hover:nth-child(2) {
+        background-color: var(--clr-blue);
+    }
+    .links ul li:hover:nth-child(3) {
+        background-color: var(--clr-violet);
+    }
+    .links ul li:hover:nth-child(5) {
+        background-color: var(--clr-green);
+    }
+    .links ul li:hover:nth-child(6) {
+        background-color: var(--clr-indigo);
+    }
+    .links ul li:hover:nth-child(7) {
+        background-color: var(--clr-orange);
+    }
+}
+@media screen and (max-width: 1265px) {
     .movie-information .content .cast-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-}
+    .movie-information .reviews-container .user.reviews .star-wrapper .star {
+        left: 0;
+    }
+    .movie-information .reviews-container .critics.reviews .star-wrapper .star,
+    .movie-information .reviews-container .user.reviews .star-wrapper .star {
+        margin: .65rem .65rem 0 0;
+    }
+    .movie-information .reviews-container {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+    .movie-information .reviews-container .critics.reviews {
+        margin-bottom: 1.5rem;
+    }
+    .movie-information .reviews-container .reviews .star-wrapper .star {
+        position: relative;
+    }
+    .movie-information .reviews-container .critics.reviews .star-wrapper .star {
+        left: .1rem;
+    }
+    .movie-information .reviews-container .user.reviews .star-wrapper .star {
+        left: 0;
+    }
+    .movie-information .reviews-container .reviews {
+        display: flex;
+        flex-direction: column;
+    }
+    .movie-information .reviews-container .user.reviews {
+        margin-left: 0;
+    }
+} 
 @media screen and (max-width: 1135px) {
     .no-scroll {
         position: fixed;
-        overflow-y: hidden;
+        overflow: hidden;
     }
     nav {
         display: flex;
@@ -328,27 +367,27 @@ footer p {
         background: var(--theme);
         box-shadow: 1px 1px 4px rgba(0, 0, 0, .2);
     }
-    .mobile_logo {
+    .mobile-logo {
         display: flex;
         align-items: center;
         justify-content: flex-start;
         margin: .5rem 0 0 .5rem;
     }
-    .mobile_logo img {
+    .mobile-logo img {
         width: clamp(12.5rem, 50vw, 15.3rem);
         height: auto;
     }
-    nav.menu-open .hamburger_menu .bars::before,
-    nav.menu-open .hamburger_menu .bars::after {
+    nav.menu-open .hamburger-menu .bars::before,
+    nav.menu-open .hamburger-menu .bars::after {
         background-color: var(--clr-white);
     }
-    nav.menu-open .hamburger_menu .bars::before {
+    nav.menu-open .hamburger-menu .bars::before {
         transform: translateY(0) rotate(-45deg);
     }
-    nav.menu-open .hamburger_menu .bars::after {
+    nav.menu-open .hamburger-menu .bars::after {
         transform: translateY(0) rotate(45deg);
     }
-    .hamburger_menu {
+    .hamburger-menu {
         display: flex;
         justify-content: center;
         align-items: center;
@@ -363,17 +402,17 @@ footer p {
         border: none;
         z-index: 5;
     }
-    .hamburger_menu:focus:not(:focus-visible) {
+    .hamburger-menu:focus:not(:focus-visible) {
         outline: none;
     }
-    .hamburger_menu .bars {
+    .hamburger-menu .bars {
         position: relative;
         width: 1.1rem;
         height: .125rem;
         border-radius: 10px;
         background-color: transparent;
     }
-    .hamburger_background img {
+    .hamburger-background img {
         display: block;
         position: absolute;
         top: 44.5%;
@@ -413,7 +452,7 @@ footer p {
         z-index: 3;
     }
     nav.menu-open .links {
-        transform: translateX(40%);
+        transform: translateX(60%);
         visibility: visible;
         transition: transform 250ms ease-in-out, visibility 0s;
     }
@@ -439,7 +478,7 @@ footer p {
         display: none;
     }
     .links ul li {
-        margin: 1.4rem 1.5rem;
+        margin: 1.5rem;
         padding: 0;
     }
     .links ul li:hover:nth-child(1),
@@ -455,38 +494,9 @@ footer p {
         width: 7.1rem;
         text-align: left;
         color: var(--clr-white);
-        height: 0;
+        height: auto;
         padding: 0;
         -webkit-tap-highlight-color: transparent;
-    }
-    .movie-information {
-        margin-top: 0;
-    }
-    .movie-information .reviews-container {
-        display: grid;
-        grid-template-columns: 1fr;
-    }
-    .movie-information .reviews-container .critics.reviews {
-        margin-bottom: 1.5rem;
-    }
-    .movie-information .reviews-container .reviews .star-wrapper .star {
-        position: relative;
-    }
-    .movie-information .reviews-container .critics.reviews .star-wrapper .star {
-        left: .1rem;
-    }
-    .movie-information .reviews-container .user.reviews .star-wrapper .star {
-        left: .5rem;
-    }
-}
-@media screen and (max-width: 965px) {
-    .movie-information .content .cast-grid {
-        grid-template-columns: 1fr;
-    }
-}
-@media screen and (max-width: 925px) {
-    .movie-information .content .reviews-container {
-        grid-template-columns: 1fr;
     }
     .movie-information .content .reviews-container .reviews {
         margin: .9rem 0;
@@ -494,16 +504,17 @@ footer p {
     .movie-information .content .reviews-container .reviews h3 {
         margin-right: .9rem;
     }
-}
-@media screen and (max-width: 805px) {
     body {
-        overflow: auto;
+        overflow: scroll;
     }
     .movie-information {
+        padding-top: 0;
         grid-template-columns: 1fr;
+        grid-template-rows: auto;
         grid-template-areas: 
         'poster'
-        'content'
+        'content';
+        height: auto;
     }
     .movie-information .poster {
         position: relative;
@@ -537,22 +548,14 @@ footer p {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+@media screen and (max-width: 765px) {
+    nav.menu-open .links {
+        transform: translateX(40%);
+    }
+}
 @media screen and (max-width: 610px) {
     .movie-information .content .cast-grid {
         grid-template-columns: 1fr;
-    }
-}
-@media screen and (max-width: 435px) {
-    .movie-information .reviews-container .reviews {
-        display: flex;
-        flex-direction: column;
-    }
-    .movie-information .reviews-container .user.reviews .star-wrapper .star {
-        left: 0;
-    }
-    .movie-information .reviews-container .critics.reviews .star-wrapper .star,
-    .movie-information .reviews-container .user.reviews .star-wrapper .star {
-        margin: .65rem .65rem 0 0;
     }
 }
 @media screen and (max-width: 335px) {
@@ -582,7 +585,17 @@ footer p {
         top: 10rem;
     }
 }
-@media screen and (prefers-color-scheme: dark) and (max-width: 1135px) {
+@media (hover: hover) and (prefers-color-scheme: dark) {
+    .links ul li:hover:nth-child(1),
+    .links ul li:hover:nth-child(2),
+    .links ul li:hover:nth-child(3),
+    .links ul li:hover:nth-child(5),
+    .links ul li:hover:nth-child(6),
+    .links ul li:hover:nth-child(7) {
+        background-color: var(--clr-grey);
+    }
+}
+@media screen and (max-width: 1135px) and (prefers-color-scheme: dark)  {
     .links,
     .links ul {
         background: var(--clr-grey);
